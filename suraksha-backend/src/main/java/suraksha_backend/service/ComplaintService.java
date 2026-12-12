@@ -1,6 +1,12 @@
+
 package suraksha_backend.service;
+
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
+
 import suraksha_backend.entity.Complaint;
 import suraksha_backend.repository.ComplaintRepository;
 
@@ -8,7 +14,8 @@ import suraksha_backend.repository.ComplaintRepository;
 public class ComplaintService {
 
     private final ComplaintRepository repository;
-     public ComplaintService(ComplaintRepository repository) {
+
+    public ComplaintService(ComplaintRepository repository) {
         this.repository = repository;
     }
 
@@ -24,16 +31,29 @@ public class ComplaintService {
     public List<Complaint> getAll() {
         return repository.findAll();
     }
+
     public Complaint updateStatus(Long id, String status) {
         Complaint c = repository.findById(id).orElse(null);
         if (c == null) return null;
         c.setStatus(status);
         return repository.save(c);
     }
+
+    public long getTotalCount() {
+        return repository.count();
+    }
+
+    public String getMostReportedCrime() {
+        List<String> crimes = repository.findMostReportedCrime();
+        return crimes.isEmpty() ? "No data" : crimes.get(0);
+    }
+
+    public List<Object[]> getCrimeTypes() {
+        return repository.countByCrimeType();
+    }
+
+    public List<Object[]> getLocations() {
+        return repository.countByLocation();
+    }
 }
-
-
-
-
-    
 
